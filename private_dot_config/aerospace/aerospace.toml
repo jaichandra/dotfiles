@@ -1,35 +1,40 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
 after-login-command = []
-
 # You can use it to add commands that run after AeroSpace startup.
 # 'after-startup-command' is run after 'after-login-command'
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
-
 # Start AeroSpace at login
 start-at-login = true
-
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
-
 # See: https://nikitabobko.github.io/AeroSpace/guide#layouts
 # The 'accordion-padding' specifies the size of accordion padding
 # You can set 0 to disable the padding feature
 accordion-padding = 10
-
 # Possible values: tiles|accordion
 default-root-container-layout = 'tiles'
-
 # Possible values: horizontal|vertical|auto
 # 'auto' means: wide monitor (anything wider than high) gets horizontal orientation,
 #               tall monitor (anything higher than wide) gets vertical orientation
 default-root-container-orientation = 'auto'
+
+# List of workspaces that should stay alive even when they contain no windows,
+# even when they are invisible.
+# Only available/needed since config-version = 2 (fallback is now an empty array,
+# whereas config-version = 1 inferred this from the keybindings below).
+# Kept here to preserve prior behavior for the workspaces you actually use.
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 # Mouse follows focus when focused monitor changes
 # Drop it from your config, if you don't like this behavior
@@ -37,12 +42,10 @@ default-root-container-orientation = 'auto'
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
-
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = true
-
 
 #ADDED STUFF
 #
@@ -104,7 +107,6 @@ outer.right =      0
 #     activate
 # end tell'
 # '''
-
 ctrl-cmd-b = 'exec-and-forget open -a "Google Chrome"'
 ctrl-cmd-s = 'exec-and-forget open -a Slack'
 ctrl-cmd-o = 'exec-and-forget open -a "Microsoft Outlook"'
@@ -203,8 +205,6 @@ alt-shift-9 = 'move-node-to-workspace 9'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
-# See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
-alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 alt-shift-semicolon = 'mode service'
@@ -225,28 +225,35 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
-[[on-window-detected]]
-if.window-title-regex-substring = 'zoom'
-run = ['layout tiling', 'move-node-to-workspace 8']
-
-# Rule 1: Catch all Outlook windows and tile them to Workspace 1
-#[[on-window-detected]]
-#if.app-id = 'com.microsoft.Outlook'
-#run = ['layout tiling', 'move-node-to-workspace 1']
-
-# Rule 2: Specifically catch 'Reminders' and float them
+# Outlook Reminders must come before the general Outlook rule so it wins
 [[on-window-detected]]
 if.app-id = 'com.microsoft.Outlook'
 if.window-title-regex-substring = '(?i)^\d+ Reminders?$'
 run = 'layout floating'
 
 [[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+run = ['layout tiling', 'move-node-to-workspace 9']
+
+[[on-window-detected]]
 if.app-name-regex-substring = 'slack'
-run = ['layout tiling', 'move-node-to-workspace 1']
+run = ['layout tiling', 'move-node-to-workspace 7']
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'cursor'
-run = ['layout tiling', 'move-node-to-workspace 2']
+run = ['layout tiling', 'move-node-to-workspace 1']
+
+[[on-window-detected]]
+if.window-title-regex-substring = 'zoom'
+run = ['layout tiling', 'move-node-to-workspace 8']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Google Chrome'
+run = ['layout tiling', 'move-node-to-workspace 4']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'iTerm'
+run = ['layout tiling', 'move-node-to-workspace 4']
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'finder'
@@ -265,5 +272,10 @@ if.app-name-regex-substring = 'Cisco Secure Client'
 run = 'layout floating'
 
 [workspace-to-monitor-force-assignment]
-9 = 'secondary' # or use the monitor's name/ID
-
+1 = 'main'
+#4 = [3, 'secondary']           # right external (work) or secondary (home)
+#5 = [3, 'secondary']
+#6 = [3, 'secondary']
+7 = ['built-in', 'secondary']  # laptop (work, lid open) or secondary (home, lid closed)
+8 = ['built-in', 'secondary']
+9 = ['built-in', 'secondary']
