@@ -271,6 +271,10 @@ run = 'layout floating'
 if.app-name-regex-substring = 'Cisco Secure Client'
 run = 'layout floating'
 
+[[on-window-detected]]
+if.app-name-regex-substring = 'quicktime'
+run = 'layout floating'
+
 [workspace-to-monitor-force-assignment]
 1 = 'main'
 #4 = [3, 'secondary']           # right external (work) or secondary (home)
