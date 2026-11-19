@@ -233,7 +233,7 @@ run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.Outlook'
-run = ['layout tiling', 'move-node-to-workspace 9']
+run = ['layout tiling', 'move-node-to-workspace 7']
 
 [[on-window-detected]]
 if.app-name-regex-substring = 'slack'
