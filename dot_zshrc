@@ -12,3 +12,4 @@ export PATH="$PATH:/Users/jailangoju/Library/Mobile Documents/com~apple~CloudDoc
 export ANTHROPIC_BASE_URL=http://127.0.0.1:8082
 eval "$(fnm env --use-on-cd --shell zsh)"
 eval "$(fnm env --use-on-cd --shell zsh)"
+eval "$(fnm env --use-on-cd --shell zsh)"
