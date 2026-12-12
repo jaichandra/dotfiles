@@ -1,5 +1,4 @@
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
-tap "homebrew/services"
 tap "nikitabobko/tap"
 # Asciicast to GIF converter
 brew "agg"
@@ -76,4 +75,3 @@ cask "asana"
 cask "microsoft-outlook"
 cask "adobe-acrobat-pro"
 cask "home-assistant"
-cask "ghostty"
