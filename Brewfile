@@ -9,6 +9,8 @@ brew "chezmoi"
 brew "exiftool"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+brew "fnm"
+brew "uv"
 # GitHub command-line tool
 brew "gh"
 # NCurses Disk Usage
@@ -74,3 +76,4 @@ cask "asana"
 cask "microsoft-outlook"
 cask "adobe-acrobat-pro"
 cask "home-assistant"
+cask "ghostty"
