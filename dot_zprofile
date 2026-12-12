@@ -1,0 +1,8 @@
+
+# MacPorts Installer addition on 2025-09-08_at_22:54:45: adding an appropriate PATH variable for use with MacPorts.
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+# Finished adapting your PATH environment variable for use with MacPorts.
+
+
+# Created by `pipx` on 2026-02-20 16:30:09
+export PATH="$PATH:/Users/jailangoju/.local/bin"

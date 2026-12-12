@@ -1,0 +1,12 @@
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Created by `pipx` on 2026-02-20 16:30:09
+export PATH="$PATH:/Users/jailangoju/.local/bin"
+
+export PATH="$PATH:/Users/jailangoju/Library/Mobile Documents/com~apple~CloudDocs/scripts"
+
+# PII anonymization proxy
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8082
